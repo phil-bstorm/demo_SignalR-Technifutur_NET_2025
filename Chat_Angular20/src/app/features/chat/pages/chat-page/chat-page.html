@@ -1,0 +1,17 @@
+@if (!isConnected()) {
+    <button (click)="onConnectBtn()">Connect to the chat!</button>
+} @else {
+    <p>Connected to the chat (as {{ username() }}):</p>
+    <div>
+        <input type="text" [(ngModel)]="chatInput" />
+        <button (click)="onSendMessage()">Envoyer</button>
+    </div>
+
+    <div>
+        <ul>
+            @for (cm of chatHistory(); track $index) {
+                <li>{{ cm }}</li>
+            }
+        </ul>
+    </div>
+}
